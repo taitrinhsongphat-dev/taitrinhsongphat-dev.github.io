@@ -1,0 +1,19 @@
+{
+ "ten": "World Shop",
+ "mo_ta": "Nơi mua hàng của World Sales. Nhắn Zalo để đặt.",
+ "lien_he": "https://bot.zaloplatforms.com/bots/3598308031392928415",
+ "san_pham": [
+  {
+   "ten": "Mật hoa dừa tươi Organic Sokfarm - Set Bình An",
+   "gia_vnd": null,
+   "gia": "liên hệ",
+   "khu_vuc": "Nha Trang"
+  },
+  {
+   "ten": "Mật hoa dừa Matcha Sokfarm",
+   "gia_vnd": null,
+   "gia": "liên hệ",
+   "khu_vuc": "Nha Trang"
+  }
+ ]
+}
