@@ -1,5 +1,5 @@
 {
- "luc": "29/12/2026 02:49",
+ "luc": "29/12/2026 08:49",
  "hoa_hong_da_nhan_vnd": 0,
  "don": 0,
  "bao_gia": 1,
@@ -11,16 +11,16 @@
  "mon_co_gia_cong_bo": 37,
  "nha_cung_cap": 1,
  "hang_cam_da_chan": 0,
- "so_dong_so_cai": 1111,
+ "so_dong_so_cai": 1150,
  "so_cai_nguyen_ven": true,
- "bai_hoc_mang": 42,
+ "bai_hoc_mang": 52,
  "lan_mo_tri": 5,
  "lan_hoc_hanh": 5,
- "nha_ai_da_hoc": 175,
+ "nha_ai_da_hoc": 195,
  "nha_ast_da_do": 0,
  "doi_tac_tiem_nang": 0,
  "nha_can_than": 0,
- "lan_dang_world_shop": 23,
+ "lan_dang_world_shop": 24,
  "ty_le_tu_tra_loi": 53,
  "nguon": "so ASCENT, chi doc, khong lam dep"
 }
