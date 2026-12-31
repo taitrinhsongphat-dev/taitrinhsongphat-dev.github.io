@@ -19,7 +19,7 @@ const luu0=save;let KHOA=1;save=()=>{if(!KHOA)luu0()};
 function moGioi(){const s=JSON.stringify(G);GIOI={i:-1,snap:s,lv:G.lv,mac:G.mac,nu:nu(),me:{x:me.x,z:me.z,yaw:me.yaw},my:{...my},yaw,folk:FOLK.map(f=>[f.x,f.z,f.yaw])};KHOA=1;$('khai').className='gioi';$('kVach').replaceChildren(...CANH.map(()=>el('span',{},el('i',{}))));if(typeof moAM==='function')moAM();apCanh(0)}
 function hetGioi(xong){const g=GIOI;if(g.c&&g.c.ra)g.c.ra();GIOI=null;TOUR=null;talk='';phaoT=0;PHAO.length=0;const gt=G.gt;G=JSON.parse(g.snap);G.gt=gt;inside=false;build(G.lv);Object.assign(me,g.me);Object.assign(my,g.my);FOLK.forEach((f,i)=>{[f.x,f.z,f.yaw]=g.folk[i];if(!f.at){f.path=[];f.wait=1+i%4}});yaw=g.yaw;cam=null;phim=0;window.phim=0;moDau(xong)}
 /* ---- màn mở đầu ---- */
-function moDau(xong){KHOA=1;const k=$('khai');k.className='dau';TOUR={e:[-26,3.4,.6],a:[4,2.6,-5],me:false,dau:1};G_h=G.hour;const cu=G.hd!=null||G.lv||G.day>1||G.mine.length>1;$('kVao').textContent=cu?'Vào phố chơi tiếp':'Vào phố';$('kXem').textContent=xong?'Xem lại giới thiệu':'Xem giới thiệu';veGT()}
+function moDau(xong){KHOA=1;const k=$('khai');k.className='dau';TOUR={e:[-26,3.4,.6],a:[4,2.6,-5],me:false,dau:1};G_h=G.hour;const cu=G.hd!=null||G.lv||G.day>1||G.mine.length>1;$('kVao').disabled=$('kXem').disabled=false;$('kVao').textContent=cu?'Vào phố chơi tiếp':'Vào phố';$('kXem').textContent=xong?'Xem lại giới thiệu':'Xem giới thiệu';veGT()}
 let G_h=0;const veGT=()=>{for(const[b,g]of[['kNam','m'],['kNu','f']])$(b).className=(G.gt||'m')===g?'on':''};
 $('kNam').onclick=()=>{G.gt='m';veGT()};$('kNu').onclick=()=>{G.gt='f';veGT()};
 $('kXem').onclick=()=>moGioi();$('kBo').onclick=e=>{e.stopPropagation();hetGioi()};
