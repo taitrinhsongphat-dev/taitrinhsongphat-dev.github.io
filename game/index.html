@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Game AI Human Economy</title><meta name="description" content="Game kinh tế 3D, không thua không thắng. Con người và AI cùng làm ăn trong một thành phố. Bản demo chơi ngay trên điện thoại."><meta property="og:title" content="Game AI Human Economy (bản demo)"><meta property="og:description" content="Game kinh tế 3D, không thua không thắng. Bấm vào là chơi, khỏi tải."><meta property="og:image" content="https://taitrinhsongphat-dev.github.io/game/anhbia.jpg"><meta property="og:type" content="website">
+<meta name="claude:search" content="An open 3D city where a person and AI residents live and do business together, a life and business simulation. You walk or drive freely between five connected districts, take jobs, deliver goods, build and stock your own shop, set prices, and talk with residents. Evening light, glass towers, houses, factories, hotels and a beach. No winning or losing. In Vietnamese.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&display=swap">
+<style>
+:root{--pane:#fbf8f2ee;--ink:#20262b;--soft:#5d666c;--line:#20262b1f;--hot:#d8432b;--ok:#0c7a72}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#26262a;color:var(--ink);color-scheme:light;font:500 16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:#20262b14;cursor:pointer}
+button.go{background:var(--hot);color:#fff}button:disabled{opacity:.42}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+[hidden]{display:none!important}
+.top{position:fixed;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:start;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.chip{background:var(--pane);border-radius:14px;padding:8px 13px;line-height:1.25;box-shadow:0 2px 12px #0002}
+.chip b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.chip small{font-size:13px;color:var(--soft)}
+.nav{position:fixed;right:10px;top:76px;display:grid;gap:6px}
+.nav button{background:var(--pane);font-size:14px;padding:6px 12px}
+#hint{position:fixed;left:10px;top:76px;max-width:min(58vw,330px);font-size:14px;line-height:1.35;color:#fff;background:#14191dc4;border-radius:12px;padding:7px 11px}#hint:empty{display:none}
+#stick{position:fixed;left:20px;bottom:26px;width:124px;height:124px;border-radius:50%;background:#fff3;border:2px solid #fff8;touch-action:none}
+#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fffd;pointer-events:none}
+#acts{position:fixed;right:14px;bottom:30px;display:grid;gap:8px;justify-items:end;max-width:58vw}
+#acts button{background:var(--hot);color:#fff;box-shadow:0 3px 14px #0004;min-height:52px}
+#acts button+button{background:var(--pane);color:var(--ink)}
+#tags{position:relative;z-index:0;isolation:isolate}.top,.nav,#mini,#hint,#stick,#acts,#toast,#sheet{z-index:1}
+.tag{position:fixed;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000d,0 0 2px #000;text-align:center;will-change:transform}
+.tag i{display:block;font-style:normal;font-weight:500;background:var(--pane);color:var(--ink);text-shadow:none;border-radius:10px;padding:3px 9px;margin-bottom:3px;max-width:230px;white-space:normal}
+#toast{position:fixed;left:50%;top:132px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:9px 15px;font-size:15px;max-width:86vw;text-align:center}
+#sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:72%;overflow-y:auto;background:#fbf8f2;border-radius:20px 20px 0 0;padding:16px 18px 24px;box-shadow:0 -8px 40px #0004;touch-action:pan-y}
+#sheet header{position:sticky;top:-16px;margin:-16px -18px 0;padding:14px 18px 8px;background:#fbf8f2;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2{font-size:21px;line-height:1.2;margin:0}p{margin:6px 0 12px}.sub{color:var(--soft);font-size:15px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.r span small{display:block;color:var(--soft);font-size:13.5px}.r button{flex:none}.r b{font-variant-numeric:tabular-nums;flex:none}
+.in{color:var(--ok)}.dot{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:-7px;margin-right:9px}
+#log{display:grid;gap:8px;margin:8px 0 12px}#log div{padding:9px 13px;border-radius:14px;background:#20262b10;max-width:88%;justify-self:start;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+#log .me{justify-self:end;background:var(--ok);color:#fff}
+form{display:flex;gap:8px}input[type=text]{flex:1;font:inherit;font-size:16px;padding:10px 13px;border-radius:12px;border:1px solid #20262b55;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);touch-action:none}
+ #mini{position:fixed;inset:232px 10px auto auto;width:104px;height:104px;border-radius:50%;box-shadow:0 2px 12px #0005;border:3px solid var(--pane)}
+#scene{position:fixed;inset:0;z-index:1;background:#1a1512;overflow:hidden}
+#scene img{position:absolute;left:0;top:0;width:100%;height:66%;object-fit:cover;object-position:50% 18%;transform-origin:50% 35%;animation:breath 14s ease-in-out infinite alternate}
+#scene .back{height:100%;filter:blur(26px) brightness(.6);transform:scale(1.15);animation:none}
+#scene::after{content:"";position:absolute;left:0;right:0;top:42%;height:24%;background:linear-gradient(#1a151200,#1a1512cc)}
+@keyframes breath{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+#bLoa{position:fixed;left:14px;bottom:166px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--pane);display:grid;place-items:center;z-index:1}#bLoa .x,#bLoa.tat .s{display:none}#bLoa.tat .x{display:inline}body.quay #bLoa{display:none}
+body.quay .nav,body.quay #mini,body.quay #hint,body.quay #stick,body.quay #tags{display:none}body.quay #sheet{max-height:50%}
+.tabs{display:flex;gap:6px;margin:2px 0 8px;overflow-x:auto}.tabs button{flex:1 0 auto;padding:8px 11px;font-size:14px;background:#e9e6df}.tabs .on{background:var(--ink);color:#fff}.mat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.mat button{padding:4px 4px 6px;background:#e9e6df;font-size:13px;display:grid;gap:4px;justify-items:center}.mat i{width:100%;aspect-ratio:1;border-radius:9px;background:#c9c3b6;background-size:600% 500%}.mat .on{background:var(--hot);color:#fff}
+.nguoi{display:flex;align-items:center;gap:6px;margin-bottom:8px}.nguoi span{flex:1;font-weight:600}.nguoi button{padding:7px 16px;font-size:14px;background:#e9e6df}.nguoi .on{background:var(--hot);color:#fff}
+.hai{display:flex;gap:6px;flex:none}.hai button{padding:8px 12px}.r>span+span{flex:none;white-space:nowrap}.nut{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}h3{font-size:17px;margin:22px 0 4px}
+.qr{width:168px;height:168px;margin:12px auto;border:2px dashed #8a8f93;border-radius:12px;display:grid;place-content:center;text-align:center;gap:4px;padding:12px;box-sizing:border-box}.qr small{color:#5b6266}
+body.film #sheet{max-height:48%;background:#fbf8f2f2}body.film .top,body.film .nav,body.film #mini,body.film #hint,body.film #stick,body.film #acts,body.film #tags{display:none}
+@media (min-aspect-ratio:1/1){#scene img:not(.back){width:auto;height:100%;left:50%;translate:-50% 0;object-fit:contain}body.film #sheet{max-height:44%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.goi{position:static;width:100%;height:auto;border-radius:14px;touch-action:auto}.kim{position:relative;height:26px;border-radius:13px;background:#e9e2d4;margin:4px 0 14px;overflow:hidden}.kim b{position:absolute;top:0;bottom:0;background:#4fae7a}.kim i{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#20262b}.kim+button{width:100%;min-height:54px}
+.thanh{height:8px;border-radius:4px;background:#e4dccd;margin:0 0 10px;overflow:hidden}.thanh i{display:block;height:100%;background:var(--hot)}
+#khai{position:fixed;inset:0;z-index:5;color:#fff;user-select:none;-webkit-user-select:none}#khai:not(.dau) .kDau,#khai:not(.gioi) .kGioi{display:none}
+body:has(#khai:not([hidden])) :is(.top,.nav,#mini,#hint,#stick,#acts,#tags,#bLoa){visibility:hidden}
+.kMo{position:absolute;inset:0;background:linear-gradient(#0a1116b0,#0a111600 26%,#0a111600 38%,#0a11169c 56%,#0a1116d0 78%,#0a1116f0);pointer-events:none}
+.kDau{position:absolute;inset:0;padding:max(28px,env(safe-area-inset-top)) 24px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:520px;margin:auto}
+.kDau h1{font-size:clamp(44px,14.200vw,74px);line-height:.98;letter-spacing:-.02em;font-weight:800;margin:14px 0 auto;text-shadow:0 2px 24px #0007}
+.kDau p{font-size:19px;line-height:1.4;margin:0 0 8px;font-weight:600;text-wrap:balance}.kDau small{text-align:center;font-size:13.500px;color:#dfe6ea}
+.kDau>button{min-height:56px;font-size:18px;border-radius:16px;color:#fff;background:#ffffff26}.kDau>button.go{background:var(--hot)}
+.kGT{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#ffffff26;border-radius:16px}.kGT button{color:#fff;background:none;min-height:46px}.kGT .on{background:#fff;color:var(--ink)}
+.kGioi{position:absolute;inset:0;max-width:640px;margin:auto}#kVach{position:absolute;left:14px;right:14px;top:max(12px,env(safe-area-inset-top));display:flex;gap:4px}#kVach span{flex:1;height:3px;border-radius:2px;background:#ffffff55;overflow:hidden}#kVach i{display:block;height:100%;width:0;background:#fff}
+.kDau h1 span{display:block;width:max-content;font-size:.42em;line-height:1;letter-spacing:.14em;background:var(--hot);border-radius:8px;padding:.26em .4em .24em .5em;margin-bottom:.4em;text-shadow:none}#kTen{position:absolute;left:24px;top:calc(max(12px,env(safe-area-inset-top)) + 24px);font-size:15px;letter-spacing:.04em;text-shadow:0 1px 6px #000a}
+#kBo{position:absolute;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 12px);background:#14191d99;color:#fff;font-size:15px}
+#kChu{position:absolute;left:24px;right:24px;bottom:max(40px,env(safe-area-inset-bottom))}#kChu h2{font-size:clamp(30px,8.600vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}#kChu p{font-size:18px;line-height:1.42;margin:12px 0 0;font-weight:500;text-wrap:pretty}
+#kChu.len h2,#kChu.len p{animation:kLen .55s cubic-bezier(.2,.8,.3,1) both}#kChu.len p{animation-delay:.12s}@keyframes kLen{from{opacity:0;transform:translateY(16px)}}
+</style></head><body>
+<canvas id="cv" aria-label="Thành phố 3D"></canvas>
+<canvas id="mini" width="220" height="220" aria-hidden="true"></canvas><div id="tags"></div><div id="scene" hidden></div>
+<div class="top"><div class="chip"><small id="place">Khu Thương mại</small><b id="clock">15:45</b></div>
+<button class="chip" id="bWallet" aria-label="Mở sổ thu chi"><small>Ví của bạn</small><b id="money">0 HE</b></button></div>
+<div class="nav"><button id="bMap">Bản đồ</button><button id="bTet">Tết</button><button id="bInfo">Thêm</button></div>
+<div id="hint"></div>
+<button id="bLoa"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="s" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<div id="stick" aria-hidden="true"><div id="knob"></div></div><div id="acts"></div>
+<div id="toast" role="status" hidden></div>
+<div id="khai" class="dau"><div class="kMo"></div>
+<div class="kDau"><h1><span>GAME</span>AI HUMAN<br>ECONOMY</h1><p>Con người và AI cùng làm ăn trong một thành phố. Không thua, không thắng.</p>
+<div class="kGT" role="group" aria-label="Chọn nhân vật"><button id="kNam">Nam</button><button id="kNu">Nữ</button></div>
+<button class="go" id="kVao">Vào phố</button><button id="kXem">Xem giới thiệu</button><small>Bản demo. Không thu tiền thật.</small></div>
+<div class="kGioi"><div id="kVach"></div><b id="kTen">GAME AI HUMAN ECONOMY</b><button id="kBo">Bỏ qua</button><div id="kChu"><h2 id="kT"></h2><p id="kS"></p></div></div></div>
+<section id="sheet" hidden><header><h2 id="sT"></h2><button id="sX">Đóng</button></header><div id="sB"></div></section>
+<script src="engine.js"></script><script src="thu.js"></script><script src="mau.js"></script><script src="xe.js"></script><script src="thiennhien.js"></script><script src="tet.js"></script><script src="world.js"></script><script src="nguoi.js"></script><script src="people.js"></script><script src="giay/giay.js"></script><script src="mat/anh.js"></script><script src="phukien.js"></script><script src="dien.js"></script><script src="game.js"></script><script src="tetchoi.js"></script><script src="banhtet.js"></script><script src="nhac.js"></script><script src="khai.js"></script>
+</body></html>
